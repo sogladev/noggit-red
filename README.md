@@ -1,3 +1,125 @@
+# Noggit-Red
+
+**original source**: https://gitlab.com/T1ti/noggit-red 4bec8c410429dcd2e5b4996895528cfe2fc9d508
+
+## Linux build
+
+Add missing files
+```sh
+touch gnu-lgpl-v2.1.md LICENSE
+```
+
+Update deps
+```sh
+git submodule update --init --recursive
+```
+
+`VectorExtension.h` in `src/external/blizzard-database-library/include/extensions/VectorExtensions.h`
+```diff
+diff --git a/include/extensions/VectorExtensions.h b/include/extensions/VectorExtensions.h
+index 79db094..9f97793 100644
+--- a/include/extensions/VectorExtensions.h
++++ b/include/extensions/VectorExtensions.h
+@@ -1,6 +1,7 @@
+ #pragma once
+ #include <type_traits>
+ #include <vector>
++#include <algorithm>
+```
+
+distrobox config
+```ini
+[ubuntu24-clang18]
+# See preinstalled packages: https://quay.io/repository/toolbx/ubuntu-toolbox?tab=tags&tag=24.04 -> manifest
+image=quay.io/toolbx/ubuntu-toolbox:24.04
+additional_packages="build-essential cmake-data make cmake gcc g++ gdb gdbserver"
+additional_packages="clang lldb lld clang-format clang-tidy"
+additional_packages="mysql-client libmysql++-dev libmysqlclient-dev libtool libboost-all-dev"
+additional_packages="libssl-dev libbz2-dev libreadline-dev libncurses-dev google-perftools libgoogle-perftools-dev"
+# optional
+additional_packages="clangd"
+```
+
+Lua
+```sh
+# Clone and install LuaJIT
+echo "Cloning and installing LuaJIT..."
+if git clone https://github.com/LuaJIT/LuaJIT.git; then
+    cd LuaJIT
+    make -j"$(nproc)"
+    sudo make install
+    cd ..
+fi
+```
+
+Additional deps
+```sh
+# List of required packages
+packages=(
+    bzip2
+    software-properties-common
+    git
+    make
+    autoconf
+    cmake
+    libgl1-mesa-dev
+    libboost-all-dev
+    zlib1g-dev
+    wget
+    xvfb
+    flex
+    bison
+    libxcursor-dev
+    libxcomposite-dev
+    build-essential
+    libssl-dev
+    libxcb1-dev
+    libx11-dev
+    libudev-dev
+    libsdl2-dev
+    qtbase5-private-dev
+    qtdeclarative5-dev
+    libstorm-dev
+    freeglut3-dev
+    libbz2-dev
+    qtbase5-dev
+    libqt5svg5-dev
+    qtmultimedia5-dev
+    libstdc++-13-dev
+    libqt5x11extras5-dev
+    qtchooser
+    qt5-qmake
+    lua5.4
+    liblua5.4-dev
+    gcc-13
+    g++-13
+)
+
+# Install packages
+echo "Installing packages..."
+for package in "${packages[@]}"; do
+    echo "Installing $package..."
+    if sudo apt install -y "$package"; then
+        echo "$package installed successfully."
+    fi
+done
+```
+
+Build
+```sh
+mkdir build
+cd build
+cmake ..
+make -j$(nproc)
+```
+
+Distrobox export the `build/bin`
+```sh
+cd bin
+NOGGIT_PATH=$(realpath noggit)
+distrobox-export -b $NOGGIT_PATH
+```
+
 # LICENSE #
 This software is open source software licensed under GPL3, as found in
 the COPYING file.
