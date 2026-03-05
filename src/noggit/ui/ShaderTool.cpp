@@ -17,6 +17,7 @@
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QToolButton>
+#include <noggit/ui/tools/UiCommon/expanderwidget.h>
 
 #define _USE_MATH_DEFINES
 #include <math.h>

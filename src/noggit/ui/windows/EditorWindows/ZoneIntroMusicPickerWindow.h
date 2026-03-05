@@ -4,16 +4,16 @@
 
 #include <noggit/DBC.h>
 
-#include <QtWidgets/QWidget>
-#include <QtWidgets/QTreeWidget>
-#include <QtWidgets/QDoubleSpinBox>
-#include <QtWidgets/QSlider>
-#include <QtWidgets/QCheckBox.h>
-#include <QtWidgets/QComboBox.h>
-#include <QtWidgets/QLabel>
-#include <QtWidgets/QListWidget>
-#include <QtWidgets/QListView>
-#include <QtWidgets/QPushButton>
+#include <QWidget>
+#include <QTreeWidget>
+#include <QDoubleSpinBox>
+#include <QSlider>
+#include <QCheckBox>
+#include <QComboBox>
+#include <QLabel>
+#include <QListWidget>
+#include <QListView>
+#include <QPushButton>
 #include <QMediaPlayer>
 
 #include <string>

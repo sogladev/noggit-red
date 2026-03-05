@@ -5,17 +5,17 @@
 #include <noggit/DBC.h>
 #include <noggit/ui/tools/MapCreationWizard/Ui/MapCreationWizard.hpp>
 
-#include <QtWidgets/QWidget>
-#include <QtWidgets/QTreeWidget>
-#include <QtWidgets/QDoubleSpinBox>
-#include <QtWidgets/QSlider>
-#include <QtWidgets/QCheckBox.h>
-#include <QtWidgets/QComboBox.h>
-#include <QtWidgets/QLabel>
-#include <QtWidgets/QListWidget>
-#include <QtWidgets/QListView>
-#include <QtWidgets/QTableView>
-#include <QtWidgets/QPushButton>
+#include <QWidget>
+#include <QTreeWidget>
+#include <QDoubleSpinBox>
+#include <QSlider>
+#include <QCheckBox>
+#include <QComboBox>
+#include <QLabel>
+#include <QListWidget>
+#include <QListView>
+#include <QTableView>
+#include <QPushButton>
 #include <QMediaPlayer>
 
 #include <functional>

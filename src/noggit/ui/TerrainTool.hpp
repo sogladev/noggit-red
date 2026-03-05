@@ -11,7 +11,7 @@
 #include <QtWidgets/QGroupBox>
 #include <QtWidgets/QSlider>
 #include <QtWidgets/QWidget>
-#include <QtWidgets/qcheckbox.h>
+#include <QtWidgets/QCheckBox>
 #include <QImage>
 #include <QJsonObject>
 

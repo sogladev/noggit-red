@@ -26,7 +26,7 @@ endif()
 target_include_directories( noiseutils-static PRIVATE ../src )
 
 # install include files into /include
-install( FILES "${PROJECT_SOURCE_DIR}/noiseutils/noiseutils.h" 
+install( FILES "${CMAKE_CURRENT_SOURCE_DIR}/noiseutils.h"
 		DESTINATION "${CMAKE_INSTALL_PREFIX}/include/noise" )
 
 # install dynamic libraries (.dll or .so) into /bin

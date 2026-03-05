@@ -15,6 +15,7 @@
 
 #include <noggit/ActionManager.hpp>
 #include <noggit/Action.hpp>
+#include <noggit/ui/tools/UiCommon/expanderwidget.h>
 
 #define _USE_MATH_DEFINES
 #include <math.h>

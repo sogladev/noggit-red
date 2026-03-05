@@ -73,7 +73,7 @@ elseif (CMAKE_CXX_COMPILER_ID MATCHES "MSVC")
 endif()
 
 # install include files into /include
-install( DIRECTORY "${PROJECT_SOURCE_DIR}/src/noise" 
+install( DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/noise"
 		DESTINATION "${CMAKE_INSTALL_PREFIX}/include" )
 
 # install static libraries (.lib) into /lib
